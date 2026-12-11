@@ -90,6 +90,10 @@ def _call_claude(system: str, requirement: str, model: str) -> str:
     raise RuntimeError("The model did not return a submit_analysis call.")
 
 
+class QuotaExhausted(RuntimeError):
+    """The provider's quota is used up; no point retrying or running more cases."""
+
+
 def analyse(requirement: str, *, model: str | None = None, prompt_version: str | None = None,
             retries: int = 2) -> Analysis:
     provider = current_provider()
@@ -104,8 +108,15 @@ def analyse(requirement: str, *, model: str | None = None, prompt_version: str |
         except ValidationError as e:
             last_error = e  # malformed output: ask again
         except Exception as e:
-            # 429 = free-tier rate limit, 503 = model temporarily overloaded: wait and retry
             msg = str(e)
+            # 429 "exceeded your current quota" = daily free quota used up: retrying only wastes time
+            if "429" in msg and "quota" in msg.lower():
+                raise QuotaExhausted(
+                    "Daily free quota for this model is used up. Try again after it resets "
+                    "(Gemini free tier: midnight Pacific time, 09:00 in Central Europe), "
+                    "or set BA_MODEL to another model in .env."
+                ) from e
+            # 429 = per-minute rate limit, 503 = overloaded, 504 = timed out: wait and retry
             transient = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "timed out", "Timeout", "504")
             if any(code in msg or code in type(e).__name__ for code in transient):
                 last_error = e

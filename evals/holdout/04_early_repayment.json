@@ -1,0 +1,160 @@
+{
+  "id": "04_early_repayment",
+  "title": "Early repayment of a consumer loan in the app",
+  "requirement": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time. The app shows the amount to pay, including any early repayment fee. After a partial repayment the customer chooses whether to lower the monthly instalment or shorten the term. The payment is taken from the customer's current account.",
+  "expectations": [
+    {
+      "id": "E1",
+      "description": "Asks how the early repayment fee is calculated and whether it is capped",
+      "sections": [
+        "open_questions",
+        "business_rules",
+        "risks"
+      ],
+      "any_of": [
+        "fee is calculated",
+        "fee calculat",
+        "calculation of the fee",
+        "capped",
+        "cap on",
+        "maximum fee",
+        "fee cap"
+      ]
+    },
+    {
+      "id": "E2",
+      "description": "Asks about the minimum partial repayment amount",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "minimum partial",
+        "minimum amount",
+        "minimum repayment",
+        "smallest"
+      ]
+    },
+    {
+      "id": "E3",
+      "description": "Asks whether accrued interest up to the payment date is included",
+      "sections": [
+        "open_questions",
+        "business_rules"
+      ],
+      "any_of": [
+        "accrued interest",
+        "interest accrued",
+        "interest up to",
+        "accrual"
+      ]
+    },
+    {
+      "id": "E4",
+      "description": "Covers insufficient funds in the current account",
+      "sections": [
+        "open_questions",
+        "uat_cases",
+        "acceptance_criteria"
+      ],
+      "any_of": [
+        "insufficient",
+        "not enough",
+        "balance is lower",
+        "lower than the"
+      ]
+    },
+    {
+      "id": "E5",
+      "description": "Asks what happens if the loan is overdue",
+      "sections": [
+        "open_questions",
+        "risks"
+      ],
+      "any_of": [
+        "loan is overdue",
+        "overdue instalment",
+        "overdue amount",
+        "arrears",
+        "past-due instalment",
+        "loan is past due"
+      ]
+    },
+    {
+      "id": "E6",
+      "description": "Raises the updated repayment schedule given to the customer",
+      "sections": [
+        "open_questions",
+        "stories",
+        "acceptance_criteria",
+        "risks"
+      ],
+      "any_of": [
+        "repayment schedule",
+        "amortization",
+        "amortisation",
+        "updated schedule",
+        "new schedule",
+        "payment plan"
+      ]
+    },
+    {
+      "id": "E7",
+      "description": "Has a UAT case for partial repayment that lowers the instalment",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "lower instalment",
+        "lower the instalment",
+        "lower monthly",
+        "reduce the instalment",
+        "reduced instalment",
+        "instalment is reduced",
+        "reduced monthly",
+        "reduce instalment"
+      ]
+    },
+    {
+      "id": "E8",
+      "description": "Has a UAT case for partial repayment that shortens the term",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "shorten",
+        "shorter term",
+        "reduce the term",
+        "term is reduced",
+        "reduced term"
+      ]
+    },
+    {
+      "id": "E9",
+      "description": "Has a UAT case for full repayment closing the loan",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "loan is closed",
+        "closed",
+        "fully repaid",
+        "full repayment",
+        "full early repayment"
+      ]
+    },
+    {
+      "id": "E10",
+      "description": "Has a UAT case for an amount above the outstanding balance",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "greater than the outstanding",
+        "exceeds the outstanding",
+        "more than the outstanding",
+        "above the outstanding",
+        "higher than the outstanding"
+      ]
+    }
+  ]
+}

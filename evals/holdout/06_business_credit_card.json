@@ -1,0 +1,146 @@
+{
+  "id": "06_business_credit_card",
+  "title": "Credit card for small business clients",
+  "requirement": "Demo Bank wants to offer a credit card for small business clients. The business owner applies in the app and can request extra cards for employees. Each employee card has its own spending limit set by the owner, within the total company limit. Monthly statements go to the owner, and the company pays the full balance at the end of each month.",
+  "expectations": [
+    {
+      "id": "E1",
+      "description": "Asks which businesses are eligible (legal form, time in operation, financials)",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "legal form",
+        "years in operation",
+        "time in business",
+        "financial statements",
+        "eligible business",
+        "which businesses",
+        "turnover"
+      ]
+    },
+    {
+      "id": "E2",
+      "description": "Asks who can apply and sign for the company",
+      "sections": [
+        "open_questions",
+        "risks"
+      ],
+      "any_of": [
+        "authorised",
+        "authorized",
+        "legal representative",
+        "representative",
+        "shareholder",
+        "signatory"
+      ]
+    },
+    {
+      "id": "E3",
+      "description": "Asks how the company limit is determined",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "company limit",
+        "total limit",
+        "limit is determined",
+        "how the limit",
+        "limit calculation",
+        "limit is calculated"
+      ]
+    },
+    {
+      "id": "E4",
+      "description": "Raises identification (KYC) of employee cardholders",
+      "sections": [
+        "open_questions",
+        "risks"
+      ],
+      "any_of": [
+        "kyc",
+        "identity",
+        "identification"
+      ]
+    },
+    {
+      "id": "E5",
+      "description": "Asks what happens if the full balance is not paid",
+      "sections": [
+        "open_questions",
+        "risks"
+      ],
+      "any_of": [
+        "not paid in full",
+        "unpaid",
+        "fails to pay",
+        "does not pay",
+        "late payment",
+        "overdue"
+      ]
+    },
+    {
+      "id": "E6",
+      "description": "Raises employee misuse or fraud risk",
+      "sections": [
+        "risks"
+      ],
+      "any_of": [
+        "misuse",
+        "employee fraud",
+        "unauthori",
+        "employees could",
+        "employee could"
+      ]
+    },
+    {
+      "id": "E7",
+      "description": "Asks how employee cards are blocked or cancelled",
+      "sections": [
+        "open_questions",
+        "stories"
+      ],
+      "any_of": [
+        "leaves",
+        "block",
+        "cancel",
+        "deactivat",
+        "revoke"
+      ]
+    },
+    {
+      "id": "E8",
+      "description": "Has a UAT case for an employee limit above the company limit",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "above the company limit",
+        "exceeds the company limit",
+        "greater than the company limit",
+        "exceed the total",
+        "exceeds the total",
+        "above the total",
+        "sum of employee limits",
+        "exceeding the company limit"
+      ]
+    },
+    {
+      "id": "E9",
+      "description": "Has a UAT case for a transaction above the employee card limit",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "exceeds the card limit",
+        "exceeding the card limit",
+        "exceeds the employee",
+        "above the employee",
+        "exceeds their limit",
+        "exceeds the individual",
+        "over the employee",
+        "exceeding the employee"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "summary": "This requirement allows retail banking customers to execute full or partial early repayments on active consumer loans at any time through the mobile banking application. The system calculates and displays the total settlement or repayment amount along with any applicable early repayment compensation fees, debits the funds directly from the customer's linked current account, and, in the case of a partial prepayment, allows the customer to elect either a reduced monthly instalment or a shortened loan tenure.",
+  "business_rules": [
+    {
+      "id": "BR-1",
+      "rule": "Customers can initiate a repayment of their active consumer loan in full or partially via the mobile banking app at any time.",
+      "source_quote": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time."
+    },
+    {
+      "id": "BR-2",
+      "rule": "The mobile app must calculate and display the total payable amount, which includes the applicable principal, accrued interest to date, and any early repayment fee.",
+      "source_quote": "The app shows the amount to pay, including any early repayment fee."
+    },
+    {
+      "id": "BR-3",
+      "rule": "Upon selecting a partial repayment, the customer must be prompted to choose between reducing the recurring monthly instalment amount or shortening the remaining loan maturity term.",
+      "source_quote": "After a partial repayment the customer chooses whether to lower the monthly instalment or shorten the term."
+    },
+    {
+      "id": "BR-4",
+      "rule": "The funds for the early repayment transaction must be debited from the customer's internal current account.",
+      "source_quote": "The payment is taken from the customer's current account."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "What is the formula and statutory cap for early repayment fees (e.g., EU Consumer Credit Directive caps of 0.5% or 1% of prepaid principal, or local regulatory equivalent), and under what criteria is the fee waived?",
+      "why_it_matters": "Incorrect fee calculations violate consumer credit legislation and expose the bank to regulatory penalties and customer restitution.",
+      "category": "regulatory"
+    },
+    {
+      "id": "Q-2",
+      "question": "What is the minimum partial repayment amount permitted, and can the partial amount exceed the outstanding principal balance minus one instalment?",
+      "why_it_matters": "Without minimum thresholds, customers could spam micro-transactions causing excessive core banking transaction costs and operational overhead.",
+      "category": "limits"
+    },
+    {
+      "id": "Q-3",
+      "question": "If a customer has multiple current accounts (including joint accounts or accounts in different currencies), can they select the debit account, and are overdraft funds on the current account permitted to fund loan repayments?",
+      "why_it_matters": "Using unapproved credit lines to pay off loans can increase systemic credit risk, and joint account debit rules require explicit mandate verification.",
+      "category": "eligibility"
+    },
+    {
+      "id": "Q-4",
+      "question": "How are loans with existing arrears, overdue fees, or undergoing restructuring/hardship handled if the customer attempts early repayment in the app?",
+      "why_it_matters": "Payments on defaulted loans must follow strict legal waterfall allocation rules (fees, interest, then principal) rather than standard amortization reduction.",
+      "category": "process"
+    },
+    {
+      "id": "Q-5",
+      "question": "What is the exact end-of-day cut-off time and quote validity window for interest calculation, and does 'at any time' support real-time execution during core batch processing?",
+      "why_it_matters": "Interest accrues daily; if quote execution spans core banking batch maintenance, balances may desynchronize, causing over-debiting or under-debiting.",
+      "category": "integration"
+    },
+    {
+      "id": "Q-6",
+      "question": "What step-up authentication (e.g., biometrics, SCA/2FA) is required before confirming the loan settlement or partial prepayment?",
+      "why_it_matters": "High-value debits without strong customer authentication expose the bank and customer to Account Takeover (ATO) fraud.",
+      "category": "other"
+    },
+    {
+      "id": "Q-7",
+      "question": "What is the retry policy and user messaging if the debit fails due to insufficient funds or timeout during core posting?",
+      "why_it_matters": "Unclear error handling leaves customers uncertain if their loan was closed or funds were deducted, triggering high call-center volume.",
+      "category": "ux"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-1",
+      "description": "Failure to comply with consumer credit disclosure laws and statutory fee caps on early loan termination, leading to regulatory fines and mandatory customer refunds.",
+      "type": "regulatory"
+    },
+    {
+      "id": "R-2",
+      "description": "Customer funding the loan payoff via an unarranged or arranged current account overdraft, increasing overall unsecured credit exposure and default risk.",
+      "type": "credit"
+    },
+    {
+      "id": "R-3",
+      "description": "Account Takeover (ATO) attackers draining a compromised current account by prepaying or paying off loans, or manipulating linked account flows to launder funds.",
+      "type": "fraud"
+    },
+    {
+      "id": "R-4",
+      "description": "Asynchronous failure between current account debit and core loan ledger credit, leading to trapped funds where cash is debited but the loan remains uncredited.",
+      "type": "technical"
+    },
+    {
+      "id": "R-5",
+      "description": "Core banking batch window execution errors if customer submits repayment while overnight interest accrual and statement generation batches are running.",
+      "type": "operational"
+    },
+    {
+      "id": "R-6",
+      "description": "Discrepancy between interest accrued on the mobile app display versus the core banking system at time of posting, resulting in residual micro-balances preventing full loan closure.",
+      "type": "data"
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "as_a": "consumer loan borrower",
+      "i_want": "to view a breakdown of the total payoff quote including any early repayment fee",
+      "so_that": "I can understand the exact cost before deciding to close my loan early",
+      "priority": "Must",
+      "source_quote": "The app shows the amount to pay, including any early repayment fee.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-1.1",
+          "given": "the customer has an active consumer loan with no overdue arrears",
+          "when": "they select the option to repay the loan in full on the mobile app",
+          "then": "the system displays the total payoff amount broken down into outstanding principal, accrued interest to date, and early repayment fee as defined by policy (refer to Q-1)."
+        },
+        {
+          "id": "AC-1.2",
+          "given": "the displayed payoff quote has a defined validity window (refer to Q-5)",
+          "when": "the quote expiration threshold passes before the customer confirms",
+          "then": "the app refreshes the quote with updated accrued interest and prompts the customer to review the updated figures."
+        }
+      ]
+    },
+    {
+      "id": "US-2",
+      "as_a": "consumer loan borrower",
+      "i_want": "to execute a full repayment debited from my current account",
+      "so_that": "I can settle my loan debt completely",
+      "priority": "Must",
+      "source_quote": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time. The payment is taken from the customer's current account.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-2.1",
+          "given": "the customer has sufficient cleared balance in their current account to cover the full payoff amount",
+          "when": "they confirm the full settlement with required authentication (refer to Q-6)",
+          "then": "the total payoff amount is debited from their current account, the loan status updates to closed/settled, and a confirmation screen and receipt are generated."
+        },
+        {
+          "id": "AC-2.2",
+          "given": "the customer's current account has an available balance less than the total full payoff amount",
+          "when": "they attempt to confirm the full early repayment",
+          "then": "the transaction is blocked, no funds are deducted from the current account, the loan balance remains unchanged, and an insufficient funds error is displayed (refer to Q-7)."
+        }
+      ]
+    },
+    {
+      "id": "US-3",
+      "as_a": "consumer loan borrower",
+      "i_want": "to make a partial early repayment and choose whether to lower my monthly instalment or shorten the loan term",
+      "so_that": "I can adjust my future repayment schedule according to my financial goals",
+      "priority": "Must",
+      "source_quote": "After a partial repayment the customer chooses whether to lower the monthly instalment or shorten the term.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-3.1",
+          "given": "the customer enters a valid partial repayment amount within allowed limits (refer to Q-2)",
+          "when": "they proceed to the restructure options screen",
+          "then": "the app presents two mutually exclusive choices: 'Lower Monthly Instalment' (retaining maturity date) or 'Shorten Term' (retaining instalment amount), displaying the recalculated schedule preview for each."
+        },
+        {
+          "id": "AC-3.2",
+          "given": "the customer selects 'Lower Monthly Instalment' and confirms the transaction with sufficient funds",
+          "when": "the partial payment is processed",
+          "then": "the partial amount is debited from the current account, the loan principal is reduced, the loan term remains unchanged, and the future monthly instalment is reduced."
+        },
+        {
+          "id": "AC-3.3",
+          "given": "the customer selects 'Shorten Term' and confirms the transaction with sufficient funds",
+          "when": "the partial payment is processed",
+          "then": "the partial amount is debited from the current account, the loan principal is reduced, the monthly instalment remains approximately the same, and the final maturity date is brought forward."
+        },
+        {
+          "id": "AC-3.4",
+          "given": "the customer enters a partial repayment amount that is below the minimum limit or exceeds the maximum partial limit (refer to Q-2)",
+          "when": "they attempt to proceed to restructure selection",
+          "then": "the app displays an inline validation error indicating the allowable range, and the customer cannot proceed."
+        }
+      ]
+    }
+  ],
+  "uat_cases": [
+    {
+      "id": "TC-1",
+      "title": "Full Repayment Quote Calculation and Fee Breakdown Display",
+      "covers": [
+        "AC-1.1"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active consumer loan with principal balance 10,000.00 EUR, accrued interest of 45.50 EUR, and an early repayment fee rate of 1.0% (100.00 EUR).",
+      "steps": [
+        "Log in to the mobile banking app.",
+        "Navigate to the Loan Details screen for the active consumer loan.",
+        "Tap 'Repay Loan' and choose 'Full Repayment'."
+      ],
+      "expected_result": "App displays total payoff amount of 10,145.50 EUR with itemized breakdown: Principal 10,000.00 EUR, Accrued Interest 45.50 EUR, Early Repayment Fee 100.00 EUR."
+    },
+    {
+      "id": "TC-2",
+      "title": "Payoff Quote Expiry and Automatic Refresh",
+      "covers": [
+        "AC-1.2"
+      ],
+      "type": "boundary",
+      "preconditions": "Customer is on the payoff summary screen with a quote that expires in 5 minutes (refer to Q-5).",
+      "steps": [
+        "Open the full repayment confirmation screen at 23:58.",
+        "Wait 5 minutes until the quote validity window elapses and core accrues next day interest.",
+        "Attempt to click 'Confirm Repayment'."
+      ],
+      "expected_result": "The app warns that the quote has expired, recalculates the interest and fee figures, updates the total amount, and requires the customer to review and re-confirm."
+    },
+    {
+      "id": "TC-3",
+      "title": "Successful Full Early Repayment with Current Account Debit",
+      "covers": [
+        "AC-2.1"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active loan with payoff figure 5,000.00 EUR and a current account with cleared balance of 6,500.00 EUR.",
+      "steps": [
+        "Initiate full repayment of 5,000.00 EUR.",
+        "Select the primary current account as funding source.",
+        "Complete step-up authentication and tap 'Confirm'.",
+        "Check current account transaction history and loan dashboard."
+      ],
+      "expected_result": "Current account balance is debited by exactly 5,000.00 EUR (new balance 1,500.00 EUR). Loan status changes to 'Settled/Closed' with 0.00 EUR outstanding balance. Settlement receipt is displayed."
+    },
+    {
+      "id": "TC-4",
+      "title": "Full Repayment Attempt with Insufficient Current Account Balance",
+      "covers": [
+        "AC-2.2"
+      ],
+      "type": "negative",
+      "preconditions": "Customer loan payoff amount is 5,000.00 EUR. Current account cleared balance is 4,999.99 EUR (1 cent below required amount).",
+      "steps": [
+        "Initiate full repayment of 5,000.00 EUR.",
+        "Select current account holding 4,999.99 EUR.",
+        "Attempt to tap 'Confirm Repayment'."
+      ],
+      "expected_result": "Transaction is rejected with error 'Insufficient funds in selected account'. Current account balance remains 4,999.99 EUR. Loan balance remains unchanged at 5,000.00 EUR."
+    },
+    {
+      "id": "TC-5",
+      "title": "Partial Repayment with 'Lower Monthly Instalment' Selected",
+      "covers": [
+        "AC-3.1",
+        "AC-3.2"
+      ],
+      "type": "positive",
+      "preconditions": "Loan principal 10,000.00 EUR, remaining term 24 months, monthly instalment 450.00 EUR. Current account balance 3,000.00 EUR.",
+      "steps": [
+        "Select 'Partial Repayment' and enter amount of 2,000.00 EUR.",
+        "Verify preview options and select 'Lower Monthly Instalment'.",
+        "Confirm payment with SCA authentication."
+      ],
+      "expected_result": "Current account debited by 2,000.00 EUR. Outstanding principal reduces to 8,000.00 EUR. Maturity date remains unchanged at 24 months remaining. Recalculated monthly instalment decreases to ~360.00 EUR."
+    },
+    {
+      "id": "TC-6",
+      "title": "Partial Repayment with 'Shorten Term' Selected",
+      "covers": [
+        "AC-3.1",
+        "AC-3.3"
+      ],
+      "type": "positive",
+      "preconditions": "Loan principal 10,000.00 EUR, remaining term 24 months, monthly instalment 450.00 EUR. Current account balance 3,000.00 EUR.",
+      "steps": [
+        "Select 'Partial Repayment' and enter amount of 2,000.00 EUR.",
+        "Verify preview options and select 'Shorten Term'.",
+        "Confirm payment with SCA authentication."
+      ],
+      "expected_result": "Current account debited by 2,000.00 EUR. Outstanding principal reduces to 8,000.00 EUR. Monthly instalment remains 450.00 EUR. Maturity term decreases from 24 months to ~19 months."
+    },
+    {
+      "id": "TC-7",
+      "title": "Partial Repayment Below Minimum Allowable Boundary",
+      "covers": [
+        "AC-3.4"
+      ],
+      "type": "boundary",
+      "preconditions": "Minimum partial prepayment allowed is 50.00 EUR (refer to Q-2). Customer enters 49.99 EUR.",
+      "steps": [
+        "Select 'Partial Repayment'.",
+        "Enter repayment amount '49.99'.",
+        "Attempt to click 'Continue'."
+      ],
+      "expected_result": "The 'Continue' button remains disabled or an error message states: 'Minimum partial repayment amount is 50.00 EUR'. No debit occurs."
+    },
+    {
+      "id": "TC-8",
+      "title": "Partial Repayment Exactly at Minimum Allowable Boundary",
+      "covers": [
+        "AC-3.4"
+      ],
+      "type": "boundary",
+      "preconditions": "Minimum partial prepayment allowed is 50.00 EUR (refer to Q-2). Customer enters 50.00 EUR. Current account has 500.00 EUR.",
+      "steps": [
+        "Select 'Partial Repayment'.",
+        "Enter repayment amount '50.00'.",
+        "Click 'Continue'."
+      ],
+      "expected_result": "Input is accepted. App advances to the repayment option screen ('Lower instalment' vs 'Shorten term')."
+    },
+    {
+      "id": "TC-9",
+      "title": "Partial Repayment Equal To or Exceeding Full Settlement Balance",
+      "covers": [
+        "AC-3.4"
+      ],
+      "type": "negative",
+      "preconditions": "Outstanding loan balance is 2,000.00 EUR. Customer enters 2,000.00 EUR in the Partial Repayment field.",
+      "steps": [
+        "Select 'Partial Repayment'.",
+        "Enter repayment amount '2,000.00'.",
+        "Attempt to submit."
+      ],
+      "expected_result": "System blocks submission and displays: 'Amount equals or exceeds payoff balance. Please select Full Repayment to settle your loan in full'."
+    }
+  ]
+}

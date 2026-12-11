@@ -1,0 +1,244 @@
+{
+  "summary": "This requirement enables retail banking customers to initiate full or partial early repayments of their consumer loans on demand directly within the mobile application. The application calculates and displays the total payable amount including early repayment fees, executes the debit from the customer's linked current account, and offers recalculation options to reduce either monthly instalment or loan duration following a partial prepayment.",
+  "business_rules": [
+    {
+      "id": "BR-1",
+      "rule": "Customers must be allowed to initiate full or partial consumer loan repayments via the mobile application at any time.",
+      "source_quote": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time."
+    },
+    {
+      "id": "BR-2",
+      "rule": "The mobile application must calculate and display the total amount payable, inclusive of any applicable early repayment fee, prior to payment execution.",
+      "source_quote": "The app shows the amount to pay, including any early repayment fee."
+    },
+    {
+      "id": "BR-3",
+      "rule": "Upon completing a partial repayment, the customer must be prompted to choose between lowering the monthly instalment amount or shortening the remaining loan term.",
+      "source_quote": "After a partial repayment the customer chooses whether to lower the monthly instalment or shorten the term."
+    },
+    {
+      "id": "BR-4",
+      "rule": "The funds for the early repayment must be debited directly from the customer's current account.",
+      "source_quote": "The payment is taken from the customer's current account."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "What are the minimum and maximum allowed amounts for a partial early repayment?",
+      "why_it_matters": "Without explicit boundaries, customers could submit negligible amounts that create operational noise or submit amounts exceeding the outstanding principal, causing core banking errors.",
+      "category": "limits"
+    },
+    {
+      "id": "Q-2",
+      "question": "How is the early repayment fee calculated, and are there statutory fee caps or waiver thresholds (such as Consumer Credit Directive thresholds)?",
+      "why_it_matters": "Incorrect fee calculation can lead to non-compliance with consumer credit regulations and statutory sanctions.",
+      "category": "regulatory"
+    },
+    {
+      "id": "Q-3",
+      "question": "Which current account is debited if the customer holds multiple current accounts, or what occurs if the current account currency differs from the loan currency?",
+      "why_it_matters": "Ambiguity in account selection can lead to unintended overdrafts, currency conversion charges, or customer disputes.",
+      "category": "process"
+    },
+    {
+      "id": "Q-4",
+      "question": "What validation and customer messaging occur if the current account has insufficient funds to cover the repayment and fee?",
+      "why_it_matters": "Failure to handle insufficient funds gracefully can cause unhandled transaction rejections and poor customer experience.",
+      "category": "ux"
+    },
+    {
+      "id": "Q-5",
+      "question": "How are payments handled during core banking maintenance windows, cut-off times, or off-hours when real-time loan recalculation might be unavailable?",
+      "why_it_matters": "Transactions could hang in pending states, causing double debiting or desynchronised loan schedules.",
+      "category": "integration"
+    },
+    {
+      "id": "Q-6",
+      "question": "Does early loan settlement or partial restructuring require additional multi-factor authentication (MFA) or updated pre-contractual European Consumer Credit Information (SECCI) disclosure?",
+      "why_it_matters": "Failure to enforce proper authorisation and disclosures may violate PSD2/SCA mandates and national consumer lending disclosure rules.",
+      "category": "regulatory"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-1",
+      "description": "Statutory caps on early repayment compensation under consumer credit legislation may be violated if fee logic is hardcoded without regulatory safeguards.",
+      "type": "regulatory"
+    },
+    {
+      "id": "R-2",
+      "description": "Customers with multiple accounts or insufficient balances may face unarranged overdraft charges if the debit process does not verify cleared available funds prior to settlement.",
+      "type": "credit"
+    },
+    {
+      "id": "R-3",
+      "description": "Account takeover attacks on the mobile app could result in unauthorised liquidation of deposit funds to repay loans or malicious modification of repayment terms without step-up authentication.",
+      "type": "fraud"
+    },
+    {
+      "id": "R-4",
+      "description": "Discrepancies between loan servicing systems and core banking ledgers could result in unapplied funds or delayed schedule recalculations.",
+      "type": "operational"
+    },
+    {
+      "id": "R-5",
+      "description": "Core banking or payment gateway timeouts during settlement can create ambiguous states where funds are debited from the current account but not credited to the loan contract.",
+      "type": "technical"
+    },
+    {
+      "id": "R-6",
+      "description": "Inaccurate interest accrual calculations between the quote generation timestamp and transaction posting timestamp could cause residual balances.",
+      "type": "data"
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "as_a": "consumer loan customer",
+      "i_want": "to view the total amount due including any early repayment fee and repay my loan in full from my current account via the mobile app",
+      "so_that": "I can close out my loan balance ahead of schedule and save on future interest",
+      "priority": "Must",
+      "source_quote": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time. The app shows the amount to pay, including any early repayment fee. The payment is taken from the customer's current account.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-1.1",
+          "given": "the customer is authenticated in the mobile app and selects full repayment on an active consumer loan",
+          "when": "the early repayment quotation screen loads",
+          "then": "the app displays the outstanding principal balance, accrued interest, early repayment fee determined per Q-2, and the total settlement sum."
+        },
+        {
+          "id": "AC-1.2",
+          "given": "the customer confirms full repayment and their linked current account has sufficient cleared funds",
+          "when": "the settlement is submitted",
+          "then": "the total settlement amount is debited from the selected current account, the loan balance is set to zero, and a confirmation receipt is presented."
+        },
+        {
+          "id": "AC-1.3",
+          "given": "the customer attempts full repayment but the current account lacks sufficient cleared funds",
+          "when": "the settlement is submitted",
+          "then": "the transaction is blocked, no funds are debited, and an error message is displayed as defined per Q-4."
+        }
+      ]
+    },
+    {
+      "id": "US-2",
+      "as_a": "consumer loan customer",
+      "i_want": "to make a partial repayment and choose between reducing my monthly instalment or shortening my remaining loan term",
+      "so_that": "I can adapt my future debt obligations to match my personal financial goals",
+      "priority": "Must",
+      "source_quote": "Customers should be able to repay their consumer loan in full or partially from the mobile app at any time. After a partial repayment the customer chooses whether to lower the monthly instalment or shorten the term. The payment is taken from the customer's current account.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-2.1",
+          "given": "the customer selects partial repayment and enters a valid amount within limits defined per Q-1",
+          "when": "reviewing the payment breakdown",
+          "then": "the app shows the repayment amount, applicable early fee per Q-2, and options to select either lower monthly instalment or shorter loan term with preview calculations."
+        },
+        {
+          "id": "AC-2.2",
+          "given": "the customer selects 'lower monthly instalment' and confirms repayment with sufficient funds in their current account",
+          "when": "the payment is processed",
+          "then": "the payment is debited from the current account, the remaining loan principal is reduced, the loan term remains unchanged, and future monthly instalments are recalculated downwards."
+        },
+        {
+          "id": "AC-2.3",
+          "given": "the customer selects 'shorten the term' and confirms repayment with sufficient funds in their current account",
+          "when": "the payment is processed",
+          "then": "the payment is debited from the current account, the remaining loan principal is reduced, the monthly instalment amount is preserved, and the loan maturity date is brought forward."
+        }
+      ]
+    }
+  ],
+  "uat_cases": [
+    {
+      "id": "TC-1",
+      "title": "Successful full repayment of consumer loan with fee calculation",
+      "covers": [
+        "AC-1.1",
+        "AC-1.2"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active consumer loan with balance of 5,000.00 EUR and a linked current account with 6,000.00 EUR cleared balance.",
+      "steps": [
+        "Log into mobile banking app.",
+        "Navigate to active consumer loan details.",
+        "Select 'Repay Loan in Full'.",
+        "Verify displayed principal, accrued interest, early repayment fee, and total amount.",
+        "Confirm transaction with SCA.",
+        "Observe confirmation screen and updated balances."
+      ],
+      "expected_result": "Current account is debited the exact total shown, loan account displays zero balance and status closed/settled, and success receipt is displayed."
+    },
+    {
+      "id": "TC-2",
+      "title": "Attempt full repayment with insufficient current account balance",
+      "covers": [
+        "AC-1.3"
+      ],
+      "type": "negative",
+      "preconditions": "Customer has an active loan with payoff amount of 5,000.00 EUR and current account balance of 3,200.00 EUR.",
+      "steps": [
+        "Log into mobile app and navigate to consumer loan.",
+        "Select 'Repay Loan in Full'.",
+        "Review payoff quote of 5,000.00 EUR.",
+        "Tap 'Confirm and Pay'."
+      ],
+      "expected_result": "Transaction is rejected immediately with an insufficient balance error; no funds are debited and loan balance remains 5,000.00 EUR."
+    },
+    {
+      "id": "TC-3",
+      "title": "Partial repayment choosing lowered monthly instalment",
+      "covers": [
+        "AC-2.1",
+        "AC-2.2"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active consumer loan with 10,000.00 EUR balance, 24 months remaining, 450.00 EUR instalment, and current account with 3,000.00 EUR.",
+      "steps": [
+        "Log into mobile app and open loan details.",
+        "Select 'Make Partial Repayment'.",
+        "Enter repayment amount of 2,000.00 EUR.",
+        "Select option 'Lower Monthly Instalment'.",
+        "Review updated simulated schedule and confirm payment with SCA.",
+        "Verify loan summary page."
+      ],
+      "expected_result": "Current account debited 2,000.00 EUR plus any fee; remaining loan principal shows 8,000.00 EUR, remaining term stays 24 months, and new monthly instalment is reduced."
+    },
+    {
+      "id": "TC-4",
+      "title": "Partial repayment choosing shortened term",
+      "covers": [
+        "AC-2.1",
+        "AC-2.3"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active consumer loan with 10,000.00 EUR balance, 24 months remaining, 450.00 EUR instalment, and current account with 3,000.00 EUR.",
+      "steps": [
+        "Log into mobile app and open loan details.",
+        "Select 'Make Partial Repayment'.",
+        "Enter repayment amount of 2,000.00 EUR.",
+        "Select option 'Shorten Term'.",
+        "Review updated simulated maturity date and confirm payment with SCA.",
+        "Verify loan summary page."
+      ],
+      "expected_result": "Current account debited 2,000.00 EUR plus any fee; remaining loan principal shows 8,000.00 EUR, monthly instalment remains 450.00 EUR, and maturity date is reduced accordingly."
+    },
+    {
+      "id": "TC-5",
+      "title": "Partial repayment below minimum permitted threshold",
+      "covers": [
+        "AC-2.1"
+      ],
+      "type": "boundary",
+      "preconditions": "Customer has an active consumer loan. Minimum partial repayment limit defined per Q-1 is 50.00 EUR.",
+      "steps": [
+        "Log into mobile app and open loan details.",
+        "Select 'Make Partial Repayment'.",
+        "Enter 0.01 EUR as repayment amount.",
+        "Attempt to proceed to options."
+      ],
+      "expected_result": "Validation error triggers immediately indicating the minimum partial repayment amount threshold; submission is disabled."
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "summary": "This requirement enables digital lending customers experiencing repayment distress to request a loan restructuring directly via the mobile app. Eligible customers can select either a payment holiday of up to three months or an extension of their loan tenure. Submitted requests are queued for collections team review with a five-working-day SLA, during which late payment fees must be suppressed.",
+  "business_rules": [
+    {
+      "id": "BR-1",
+      "rule": "Customers experiencing difficulty paying loan instalments must be able to submit a loan restructuring request via the mobile application.",
+      "source_quote": "Customers who have difficulty paying their loan instalments should be able to request a restructuring from the app."
+    },
+    {
+      "id": "BR-2",
+      "rule": "Customers can request a payment holiday restructuring option for a duration of up to 3 months.",
+      "source_quote": "They can ask for a payment holiday of up to 3 months or an extension of the loan term."
+    },
+    {
+      "id": "BR-3",
+      "rule": "Customers can request a loan term extension restructuring option.",
+      "source_quote": "They can ask for a payment holiday of up to 3 months or an extension of the loan term."
+    },
+    {
+      "id": "BR-4",
+      "rule": "Every submitted restructuring request must be reviewed by the collections team with a decision communicated within 5 working days.",
+      "source_quote": "The request is reviewed by the collections team, who reply within 5 working days."
+    },
+    {
+      "id": "BR-5",
+      "rule": "No late fees shall be assessed or debited against the customer's loan account while the restructuring request is pending review.",
+      "source_quote": "During the review, the customer should not be charged late fees."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "What are the specific eligibility criteria for requesting a restructuring (e.g., minimum number of paid instalments, maximum days past due, product types allowed, repeat restructurings)?",
+      "why_it_matters": "Without explicit eligibility filters, customers already in legal collections or non-eligible loan products may trigger unviable restructuring workflows.",
+      "category": "eligibility"
+    },
+    {
+      "id": "Q-2",
+      "question": "What is the maximum allowed extension period for the loan term, and is there an absolute cap on final loan maturity or borrower age at maturity?",
+      "why_it_matters": "Uncapped term extensions could violate bank credit policy, regulatory forbearance caps, or exceed maximum customer age limits.",
+      "category": "limits"
+    },
+    {
+      "id": "Q-3",
+      "question": "During a payment holiday, does interest continue to accrue and capitalise, or is interest accrual paused?",
+      "why_it_matters": "Loan amortization recalculation and regulatory disclosures depend directly on whether interest capitalises or is deferred.",
+      "category": "limits"
+    },
+    {
+      "id": "Q-4",
+      "question": "How must the restructuring request and outcome be reported to local credit reference agencies (e.g., marked as forbearance, arrangement, or standard delinquent)?",
+      "why_it_matters": "Misreporting forbearance can result in severe regulatory fines and consumer protection disputes.",
+      "category": "regulatory"
+    },
+    {
+      "id": "Q-5",
+      "question": "What documents or declarations of financial hardship (such as proof of income drop or reason for hardship) must the customer submit in the app?",
+      "why_it_matters": "Incomplete verification could increase moral hazard or fail regulatory requirements for prudent arrears handling.",
+      "category": "data"
+    },
+    {
+      "id": "Q-6",
+      "question": "What channel and format will be used to deliver the collections team's reply within 5 working days, and does acceptance require explicit customer re-contracting/signature?",
+      "why_it_matters": "A binding contract modification may be legally unenforceable without verified digital signature or formal consent.",
+      "category": "process"
+    },
+    {
+      "id": "Q-7",
+      "question": "If the review exceeds 5 working days or the request is rejected, when do late fees resume, and are fees during the review period retroactively applied upon rejection?",
+      "why_it_matters": "Ambiguity in fee handling can lead to customer complaints, balance discrepancies, and audit findings.",
+      "category": "process"
+    },
+    {
+      "id": "Q-8",
+      "question": "What status indicators and communication updates are displayed to the customer in the app UI during the pending review state?",
+      "why_it_matters": "Lack of visual feedback leads to duplicate submissions and increased inbound support volume.",
+      "category": "ux"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-1",
+      "description": "Failure to accurately classify and report forborne accounts to credit bureaus or banking regulators risks regulatory sanction and compliance breaches.",
+      "type": "regulatory"
+    },
+    {
+      "id": "R-2",
+      "description": "Offering term extensions or payment holidays without affordability re-assessment could increase probability of default and overall credit losses.",
+      "type": "credit"
+    },
+    {
+      "id": "R-3",
+      "description": "Borrowers might submit fraudulent hardship claims or repeated bad-faith requests solely to delay collections and avoid late fees.",
+      "type": "fraud"
+    },
+    {
+      "id": "R-4",
+      "description": "The collections team could fail to meet the 5-working-day review SLA due to volume spikes, resulting in operational backlogs and customer dissatisfaction.",
+      "type": "operational"
+    },
+    {
+      "id": "R-5",
+      "description": "Core banking engines may fail to halt automated overnight fee charges during the pending review state, improperly debiting customer accounts.",
+      "type": "technical"
+    },
+    {
+      "id": "R-6",
+      "description": "Discrepancies in tracking restructuring statuses across the mobile app, collections CRM, and core loan accounting systems could corrupt customer ledgers.",
+      "type": "data"
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "as_a": "loan customer experiencing repayment difficulties",
+      "i_want": "to apply for a payment holiday of up to 3 months via the app",
+      "so_that": "I can temporarily pause my loan payments while resolving my financial hardship",
+      "priority": "Must",
+      "source_quote": "Customers who have difficulty paying their loan instalments should be able to request a restructuring from the app. They can ask for a payment holiday of up to 3 months or an extension of the loan term.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-1.1",
+          "given": "the customer is viewing the loan restructuring options screen in the mobile app",
+          "when": "the customer selects the payment holiday option and chooses a duration between 1 and 3 months",
+          "then": "the app permits the customer to submit the request and displays a confirmation that the application is under review"
+        },
+        {
+          "id": "AC-1.2",
+          "given": "the customer is configuring a payment holiday in the app",
+          "when": "the customer attempts to select a holiday duration greater than 3 months",
+          "then": "the app restricts the selection to a maximum of 3 months and prevents submission beyond that limit"
+        }
+      ]
+    },
+    {
+      "id": "US-2",
+      "as_a": "loan customer experiencing repayment difficulties",
+      "i_want": "to apply for an extension of my loan term via the app",
+      "so_that": "I can lower my monthly instalment amount to an affordable level",
+      "priority": "Must",
+      "source_quote": "Customers who have difficulty paying their loan instalments should be able to request a restructuring from the app. They can ask for a payment holiday of up to 3 months or an extension of the loan term.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-2.1",
+          "given": "the customer is on the restructuring options screen in the mobile app",
+          "when": "the customer selects the loan term extension option within the allowable limit defined in Q-2",
+          "then": "the app captures the requested extension and submits it successfully for review"
+        }
+      ]
+    },
+    {
+      "id": "US-3",
+      "as_a": "collections team member",
+      "i_want": "to receive, review, and decide on restructuring requests within 5 working days of submission",
+      "so_that": "the bank adheres to customer treatment timelines and communicates decisions promptly",
+      "priority": "Must",
+      "source_quote": "The request is reviewed by the collections team, who reply within 5 working days.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-3.1",
+          "given": "a restructuring request submitted by a customer on day 0",
+          "when": "the collections team processes the application",
+          "then": "a formal reply decision (approval or rejection) is transmitted to the customer within 5 working days via the channels defined in Q-6"
+        }
+      ]
+    },
+    {
+      "id": "US-4",
+      "as_a": "loan customer with a pending restructuring review",
+      "i_want": "to be exempt from late fees while my request is being reviewed",
+      "so_that": "I do not incur additional debt penalties while awaiting the bank's decision",
+      "priority": "Must",
+      "source_quote": "During the review, the customer should not be charged late fees.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-4.1",
+          "given": "a customer has an active restructuring request in pending review status",
+          "when": "an instalment due date passes without full payment during the review period",
+          "then": "the core banking system suppresses all late fee assessments on the loan account"
+        },
+        {
+          "id": "AC-4.2",
+          "given": "a customer's restructuring request review is completed with an outcome communicated",
+          "when": "the request status changes from pending review to closed",
+          "then": "late fee suppression during review ends and subsequent fee rules apply as defined in Q-7"
+        }
+      ]
+    }
+  ],
+  "uat_cases": [
+    {
+      "id": "TC-1",
+      "title": "Submit payment holiday request within allowable limit (happy path)",
+      "covers": [
+        "AC-1.1"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active consumer loan in good standing or early arrears with mobile app access enabled.",
+      "steps": [
+        "Log in to the mobile banking application.",
+        "Navigate to the active loan details page.",
+        "Select 'Request Restructuring'.",
+        "Choose 'Payment Holiday' option.",
+        "Select duration of 2 months.",
+        "Submit the restructuring request."
+      ],
+      "expected_result": "Request is submitted successfully, confirmation screen shows request under review, and status updates to 'Pending Review'."
+    },
+    {
+      "id": "TC-2",
+      "title": "Attempt to submit payment holiday exceeding 3 months boundary",
+      "covers": [
+        "AC-1.2"
+      ],
+      "type": "boundary",
+      "preconditions": "Customer is on the payment holiday selection page in the mobile app.",
+      "steps": [
+        "Access the payment holiday duration selector.",
+        "Attempt to input or select a holiday duration of 4 months."
+      ],
+      "expected_result": "System prevents selection of values greater than 3 months or displays a validation error indicating maximum holiday duration is 3 months."
+    },
+    {
+      "id": "TC-3",
+      "title": "Select maximum 3-month payment holiday boundary",
+      "covers": [
+        "AC-1.1",
+        "AC-1.2"
+      ],
+      "type": "boundary",
+      "preconditions": "Customer is on the payment holiday selection page in the mobile app.",
+      "steps": [
+        "Select exactly 3 months duration.",
+        "Submit the restructuring request."
+      ],
+      "expected_result": "System accepts the 3-month duration without error and creates a request record in 'Pending Review' status."
+    },
+    {
+      "id": "TC-4",
+      "title": "Submit valid loan term extension request",
+      "covers": [
+        "AC-2.1"
+      ],
+      "type": "positive",
+      "preconditions": "Customer has an active eligible loan account in the app.",
+      "steps": [
+        "Navigate to 'Request Restructuring' in the mobile app.",
+        "Select 'Loan Term Extension'.",
+        "Select an allowable extension period within policy limit (reference Q-2).",
+        "Submit the request."
+      ],
+      "expected_result": "Request is submitted successfully and routed to collections queue with status 'Pending Review'."
+    },
+    {
+      "id": "TC-5",
+      "title": "Collections team processes decision within 5 working days SLA",
+      "covers": [
+        "AC-3.1"
+      ],
+      "type": "positive",
+      "preconditions": "A restructuring request was submitted at T=0 (working day 1).",
+      "steps": [
+        "Collections agent opens review case in collections console on working day 3.",
+        "Reviewer records decision (approve/reject).",
+        "System dispatches notification to customer."
+      ],
+      "expected_result": "Customer receives formal decision within 5 working days from submission."
+    },
+    {
+      "id": "TC-6",
+      "title": "Suppress late fee when payment becomes overdue during review",
+      "covers": [
+        "AC-4.1"
+      ],
+      "type": "positive",
+      "preconditions": "Restructuring request is in 'Pending Review' status; loan instalment payment is due today.",
+      "steps": [
+        "Customer does not make scheduled payment on due date.",
+        "Core banking automated End of Day (EOD) fee assessment batch executes.",
+        "Inspect customer loan account transaction ledger on following day."
+      ],
+      "expected_result": "No late fee transaction is posted or billed to the loan account balance."
+    },
+    {
+      "id": "TC-7",
+      "title": "Verify fee assessment behavior upon closure of restructuring review",
+      "covers": [
+        "AC-4.2"
+      ],
+      "type": "positive",
+      "preconditions": "Restructuring request has transitioned from 'Pending Review' to closed (decision issued).",
+      "steps": [
+        "Verify restructuring review status is marked completed in core banking.",
+        "Simulate subsequent missed instalment without new restructuring request.",
+        "Run End of Day fee batch process."
+      ],
+      "expected_result": "Review-period fee waiver flag is disabled; standard fee rules apply as per contract and Q-7 policy decision."
+    }
+  ]
+}

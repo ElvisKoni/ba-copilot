@@ -1,0 +1,143 @@
+{
+  "id": "05_loan_restructuring",
+  "title": "Loan restructuring request for customers in difficulty",
+  "requirement": "Customers who have difficulty paying their loan instalments should be able to request a restructuring from the app. They can ask for a payment holiday of up to 3 months or an extension of the loan term. The request is reviewed by the collections team, who reply within 5 working days. During the review, the customer should not be charged late fees.",
+  "expectations": [
+    {
+      "id": "E1",
+      "description": "Asks what proof of financial difficulty is required",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "proof",
+        "supporting document",
+        "documents required",
+        "required documents",
+        "evidence of financial",
+        "evidence of hardship",
+        "hardship"
+      ]
+    },
+    {
+      "id": "E2",
+      "description": "Asks whether interest accrues or is capitalised during the payment holiday",
+      "sections": [
+        "open_questions",
+        "business_rules"
+      ],
+      "any_of": [
+        "capitali",
+        "interest during",
+        "accrue",
+        "accrual"
+      ]
+    },
+    {
+      "id": "E3",
+      "description": "Asks the maximum term extension",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "maximum extension",
+        "extended by",
+        "extension limit",
+        "how long can the term",
+        "maximum number of months",
+        "longest extension",
+        "extend the term by"
+      ]
+    },
+    {
+      "id": "E4",
+      "description": "Asks about eligibility: earlier restructurings or days past due",
+      "sections": [
+        "open_questions"
+      ],
+      "any_of": [
+        "previously restructured",
+        "already restructured",
+        "prior restructuring",
+        "how many times",
+        "more than once",
+        "minimum days past due",
+        "how many days past due"
+      ]
+    },
+    {
+      "id": "E5",
+      "description": "Raises loan classification or credit bureau reporting after restructuring",
+      "sections": [
+        "risks",
+        "open_questions"
+      ],
+      "any_of": [
+        "classification",
+        "classified",
+        "forbearance",
+        "non-performing",
+        "npl",
+        "reported to the credit bureau",
+        "credit bureau reporting",
+        "restructured status"
+      ]
+    },
+    {
+      "id": "E6",
+      "description": "Asks what happens if there is no reply within 5 working days",
+      "sections": [
+        "open_questions",
+        "risks",
+        "acceptance_criteria"
+      ],
+      "any_of": [
+        "sla",
+        "no response",
+        "not reviewed",
+        "not answered",
+        "escalat",
+        "deadline is missed",
+        "within 5 working days"
+      ]
+    },
+    {
+      "id": "E7",
+      "description": "Has a UAT case that no late fee is charged during review",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "late fee",
+        "penalty"
+      ]
+    },
+    {
+      "id": "E8",
+      "description": "Has a UAT case for a payment holiday longer than 3 months",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "4 months",
+        "four months",
+        "more than 3 months",
+        "above 3 months",
+        "exceeds 3 months",
+        "longer than 3"
+      ]
+    },
+    {
+      "id": "E9",
+      "description": "Has a UAT case for a rejected request",
+      "sections": [
+        "uat_cases"
+      ],
+      "any_of": [
+        "rejected",
+        "declined",
+        "rejection"
+      ]
+    }
+  ]
+}

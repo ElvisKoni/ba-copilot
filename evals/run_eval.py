@@ -4,6 +4,10 @@
     python -m evals.run_eval --runs 3        # three runs per case, reports the average
     python -m evals.run_eval --fresh         # regenerates every output
     python -m evals.run_eval --only 02       # runs only cases whose id starts with 02
+    python -m evals.run_eval --set holdout   # runs the held-out cases in evals/holdout/
+
+Two case sets: "tuning" (evals/cases/) was used while writing the prompts, "holdout"
+(evals/holdout/) was not, so it shows whether a prompt change generalises.
 
 LLM output varies between calls, so compare prompt versions with --runs 3 or more.
 
@@ -24,7 +28,7 @@ from ba_copilot.checks import content_checks, structural_checks
 from ba_copilot.schema import Analysis
 
 HERE = Path(__file__).resolve().parent
-CASES = HERE / "cases"
+CASE_SETS = {"tuning": HERE / "cases", "holdout": HERE / "holdout"}
 OUTPUTS = HERE / "outputs"
 RESULTS = HERE / "results.md"
 
@@ -37,18 +41,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", type=int, default=1, help="how many times to run each case")
     parser.add_argument("--fresh", action="store_true", help="ignore saved outputs and call the model again")
+    parser.add_argument("--set", choices=list(CASE_SETS), default="tuning", help="which case set to run")
     parser.add_argument("--only", default="", help="run only cases whose id starts with this text")
     parser.add_argument("--verbose", action="store_true", help="print every check of every run")
     parser.add_argument("--note", default="", help="short note for the results table, e.g. what you changed")
     args = parser.parse_args()
 
-    from ba_copilot.generator import analyse, current_model, current_prompt_version
+    from ba_copilot.generator import QuotaExhausted, analyse, current_model, current_prompt_version
 
     model, prompt_version = current_model(), current_prompt_version()
     run_dir = OUTPUTS / f"{model}_{prompt_version}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    cases = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(CASES.glob("*.json"))]
+    cases = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(CASE_SETS[args.set].glob("*.json"))]
     cases = [c for c in cases if c["id"].startswith(args.only)]
 
     # check name -> list of pass/fail across runs, per case
@@ -56,6 +61,7 @@ def main() -> None:
     struct_hits: dict[str, dict[str, list[bool]]] = defaultdict(lambda: defaultdict(list))
     run_content_pct: dict[int, tuple[int, int]] = {}
     failed: list[str] = []
+    quota_message = ""  # once the quota is used up, stop calling the API
 
     for run in range(1, args.runs + 1):
         passed = total = 0
@@ -66,10 +72,18 @@ def main() -> None:
             if out_file.exists() and not args.fresh:
                 print(f"using saved output for {label}")
                 analysis = Analysis.model_validate_json(out_file.read_text(encoding="utf-8"))
+            elif quota_message:
+                failed.append(label)
+                continue
             else:
                 print(f"running {label} with {model} ...")
                 try:
                     analysis = analyse(case["requirement"])
+                except QuotaExhausted as e:
+                    quota_message = str(e)
+                    print(f"  STOPPED: {quota_message}")
+                    failed.append(label)
+                    continue
                 except Exception as e:
                     print(f"  FAILED: {str(e)[:200]}")
                     failed.append(label)
@@ -134,7 +148,7 @@ def main() -> None:
         )
     with RESULTS.open("a", encoding="utf-8") as f:
         f.write(f"| {date.today()} | {prompt_version} | {model} | {len(per_run)} | {content_cell} "
-                f"| {struct_pct}% | {args.note} |\n")
+                f"| {struct_pct}% | [{args.set}] {args.note} |\n")
 
 
 if __name__ == "__main__":

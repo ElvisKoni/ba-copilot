@@ -1,0 +1,328 @@
+{
+  "summary": "Demo Bank is introducing a small business credit card product accessible through its mobile application, allowing business owners to apply digitally and issue supplementary cards to their employees. Business owners can define distinct spending limits for each employee card capped by the total corporate credit facility. The product operates on a full-balance repayment model where monthly statements are issued to the business owner and cleared in full at the end of each billing cycle.",
+  "business_rules": [
+    {
+      "id": "BR-1",
+      "rule": "The business owner must be permitted to submit an application for the small business credit card directly through the banking application.",
+      "source_quote": "The business owner applies in the app and can request extra cards for employees."
+    },
+    {
+      "id": "BR-2",
+      "rule": "The business owner must be permitted to request additional credit cards assigned to specific employees.",
+      "source_quote": "The business owner applies in the app and can request extra cards for employees."
+    },
+    {
+      "id": "BR-3",
+      "rule": "Every issued employee card must have an individual spending limit assigned by the business owner that cannot exceed the total company credit limit.",
+      "source_quote": "Each employee card has its own spending limit set by the owner, within the total company limit."
+    },
+    {
+      "id": "BR-4",
+      "rule": "Consolidated billing statements must be generated on a monthly basis and delivered directly to the business owner.",
+      "source_quote": "Monthly statements go to the owner, and the company pays the full balance at the end of each month."
+    },
+    {
+      "id": "BR-5",
+      "rule": "The company must settle 100 percent of the outstanding statement balance at the end of every monthly billing cycle.",
+      "source_quote": "Monthly statements go to the owner, and the company pays the full balance at the end of each month."
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-1",
+      "question": "What are the specific business eligibility criteria (e.g., minimum trading history, turnover, registered legal entity types, owner residency and age)?",
+      "why_it_matters": "Without explicit eligibility criteria, ineligible entities may apply, causing elevated credit risk, high application abandonment, and regulatory non-compliance.",
+      "category": "eligibility"
+    },
+    {
+      "id": "Q-2",
+      "question": "What are the minimum and maximum boundaries for the total company credit limit, and can the sum of employee limits exceed the total limit if revolving aggregate usage stays below it?",
+      "why_it_matters": "System limit validation logic cannot be implemented without defining limit ranges and whether employee limits represent hard sub-limits or shared overdraft allocations.",
+      "category": "limits"
+    },
+    {
+      "id": "Q-3",
+      "question": "What Know Your Customer (KYC) and identity verification requirements apply to supplementary employee cardholders, and what employee personal data must be collected?",
+      "why_it_matters": "Issuing payment instruments to unverified individuals risks severe Anti-Money Laundering (AML) sanctions and internal fraud exposure.",
+      "category": "regulatory"
+    },
+    {
+      "id": "Q-4",
+      "question": "How is credit bureau consent and underwriting evaluation obtained for both the corporate entity and the business owner as a potential personal guarantor?",
+      "why_it_matters": "Lending without capturing legally mandated bureau check consents breaches credit privacy laws and invalidates personal guarantee enforcement.",
+      "category": "regulatory"
+    },
+    {
+      "id": "Q-5",
+      "question": "What is the automated payment method for settling the full balance (e.g., direct debit from a Demo Bank account), and what is the grace period and failure recovery protocol if settlement fails?",
+      "why_it_matters": "Undefined payment processing rules and failure paths lead to unsettled debt, manual operational overhead, and inconsistent late fee or card suspension policies.",
+      "category": "process"
+    },
+    {
+      "id": "Q-6",
+      "question": "What does the user experience and rejection handling look like in-app if an application is declined or referred for manual underwriting?",
+      "why_it_matters": "Lack of transparent status communication causes high customer service inquiry volumes and a negative user experience.",
+      "category": "ux"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-1",
+      "description": "Failure to perform adequate Customer Due Diligence (CDD) on the business and individual cardholders violates AML/CTF statutory obligations.",
+      "type": "regulatory"
+    },
+    {
+      "id": "R-2",
+      "description": "Lack of formal personal guarantees or underwriting checks on small business owners could cause high default losses on revolving exposure.",
+      "type": "credit"
+    },
+    {
+      "id": "R-3",
+      "description": "Account takeover of the business owner profile could allow unauthorized issuance of cards and redirection of funds to fraudulent employee accounts.",
+      "type": "fraud"
+    },
+    {
+      "id": "R-4",
+      "description": "Inability to collect direct debit settlements at month-end without an automated retry and dunning process will create unmanageable manual collections backlog.",
+      "type": "operational"
+    },
+    {
+      "id": "R-5",
+      "description": "Real-time authorization failures if the multi-card limit tracking engine cannot reconcile simultaneous transactions against individual and company limits.",
+      "type": "technical"
+    },
+    {
+      "id": "R-6",
+      "description": "Unauthorized disclosure of cardholder purchase history and employee Personally Identifiable Information (PII) across company visibility boundaries.",
+      "type": "data"
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-1",
+      "as_a": "business owner",
+      "i_want": "to apply for a small business credit card through the mobile app",
+      "so_that": "my company can obtain a revolving credit line for business expenses",
+      "priority": "Must",
+      "source_quote": "The business owner applies in the app and can request extra cards for employees.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-1.1",
+          "given": "the business owner is logged into the mobile application and meets eligibility rules pending clarification under Q-1",
+          "when": "the owner completes and submits the credit card application form with required business details and bureau consent per Q-4",
+          "then": "the application is accepted for processing, and a confirmation screen with reference tracking is displayed."
+        },
+        {
+          "id": "AC-1.2",
+          "given": "an applicant does not meet standard eligibility parameters defined under Q-1",
+          "when": "the applicant attempts to submit the credit card application",
+          "then": "the system displays an adverse decision or referral notification as defined under Q-6, without issuing a credit limit."
+        }
+      ]
+    },
+    {
+      "id": "US-2",
+      "as_a": "business owner",
+      "i_want": "to order supplementary employee credit cards and configure an individual spending limit for each card",
+      "so_that": "my employees can make authorized company purchases within controlled financial limits",
+      "priority": "Must",
+      "source_quote": "The business owner applies in the app and can request extra cards for employees. Each employee card has its own spending limit set by the owner, within the total company limit.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-2.1",
+          "given": "the business has an active credit card facility with an approved company limit",
+          "when": "the owner enters valid employee identification details per Q-3 and assigns a card spending limit less than or equal to the total company limit per Q-2",
+          "then": "the system records the employee card request and creates the card with the designated individual spending limit."
+        },
+        {
+          "id": "AC-2.2",
+          "given": "the business owner is configuring an employee card spending limit",
+          "when": "the owner enters an employee limit amount that exceeds the total approved company limit",
+          "then": "the system rejects the input, displays an error message stating the limit cannot exceed the total company limit, and prevents card issuance."
+        },
+        {
+          "id": "AC-2.3",
+          "given": "an employee card is active with an assigned individual limit of 1,000 currency units",
+          "when": "the employee attempts a transaction that would cause their cumulative cycle spend to exceed 1,000 currency units",
+          "then": "the transaction authorization is declined due to individual card limit exceeded."
+        }
+      ]
+    },
+    {
+      "id": "US-3",
+      "as_a": "business owner",
+      "i_want": "to receive a monthly billing statement summarizing company and employee card activity",
+      "so_that": "I have complete visibility of all expenditures incurred across the business prior to balance settlement",
+      "priority": "Must",
+      "source_quote": "Monthly statements go to the owner, and the company pays the full balance at the end of each month.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-3.1",
+          "given": "the monthly billing cycle has concluded for an active account with card activity",
+          "when": "the statement generation batch runs at cycle close",
+          "then": "a consolidated monthly statement showing all card transactions and total balance due is delivered to the business owner via the app and registered email."
+        }
+      ]
+    },
+    {
+      "id": "US-4",
+      "as_a": "Demo Bank credit operations system",
+      "i_want": "to initiate automatic full-balance settlement at the end of each month",
+      "so_that": "the company account is paid in full without carrying an open revolving balance",
+      "priority": "Must",
+      "source_quote": "Monthly statements go to the owner, and the company pays the full balance at the end of each month.",
+      "acceptance_criteria": [
+        {
+          "id": "AC-4.1",
+          "given": "a generated monthly statement with a positive closing balance and a linked payment account per Q-5",
+          "when": "the month-end settlement payment execution date arrives",
+          "then": "the system initiates a payment request for 100 percent of the statement balance, and upon success, restores the available company credit limit."
+        },
+        {
+          "id": "AC-4.2",
+          "given": "the settlement collection is attempted for the full balance",
+          "when": "the settlement transaction fails due to insufficient funds in the linked account",
+          "then": "the system flags the company account as past due, sends an immediate alert to the owner, and triggers the delinquency workflow defined in Q-5."
+        }
+      ]
+    }
+  ],
+  "uat_cases": [
+    {
+      "id": "TC-1",
+      "title": "Verify successful small business credit card application in mobile app",
+      "covers": [
+        "AC-1.1"
+      ],
+      "type": "positive",
+      "preconditions": "Business owner is authenticated in the Demo Bank app; business meets all eligibility parameters per Q-1.",
+      "steps": [
+        "Navigate to the Lending/Cards section in the mobile app.",
+        "Select Apply for Small Business Credit Card.",
+        "Fill in required company registration details and bureau consent checkboxes per Q-4.",
+        "Submit the application."
+      ],
+      "expected_result": "Application submits successfully; confirmation screen is displayed with an application tracking reference."
+    },
+    {
+      "id": "TC-2",
+      "title": "Verify application rejection for ineligible applicant",
+      "covers": [
+        "AC-1.2"
+      ],
+      "type": "negative",
+      "preconditions": "Applicant profile does not meet minimum eligibility criteria per Q-1 (e.g. trading history under threshold).",
+      "steps": [
+        "Navigate to Small Business Credit Card application.",
+        "Input business details reflecting ineligible profile.",
+        "Submit the application."
+      ],
+      "expected_result": "System halts application progression and displays standard adverse outcome message per Q-6; no credit facility is created."
+    },
+    {
+      "id": "TC-3",
+      "title": "Verify successful supplementary employee card request with valid spending limit",
+      "covers": [
+        "AC-2.1"
+      ],
+      "type": "positive",
+      "preconditions": "Company has an active credit line of 10,000 USD; owner is logged into mobile app.",
+      "steps": [
+        "Open Card Management and choose Request Employee Card.",
+        "Enter valid employee details (Name: Jane Doe, ID per Q-3).",
+        "Set employee spending limit to 3,000 USD.",
+        "Confirm and submit the request."
+      ],
+      "expected_result": "Employee card order is confirmed; card record appears with individual limit set to 3,000 USD."
+    },
+    {
+      "id": "TC-4",
+      "title": "Verify boundary validation when employee card limit equals total company limit",
+      "covers": [
+        "AC-2.1"
+      ],
+      "type": "boundary",
+      "preconditions": "Company has an approved total limit of 10,000 USD.",
+      "steps": [
+        "Open Request Employee Card flow.",
+        "Enter valid employee details.",
+        "Set employee spending limit to exactly 10,000 USD.",
+        "Submit the request."
+      ],
+      "expected_result": "System accepts the limit configuration as it does not exceed the total company limit."
+    },
+    {
+      "id": "TC-5",
+      "title": "Verify employee card limit cannot exceed total company credit limit",
+      "covers": [
+        "AC-2.2"
+      ],
+      "type": "negative",
+      "preconditions": "Company has an approved total limit of 10,000 USD.",
+      "steps": [
+        "Open Request Employee Card flow.",
+        "Enter valid employee details.",
+        "Attempt to set employee spending limit to 10,001 USD.",
+        "Submit the form."
+      ],
+      "expected_result": "Form displays validation error stating limit cannot exceed total company limit of 10,000 USD; submission is blocked."
+    },
+    {
+      "id": "TC-6",
+      "title": "Verify transaction decline when employee exceeds individual card limit",
+      "covers": [
+        "AC-2.3"
+      ],
+      "type": "negative",
+      "preconditions": "Employee Jane Doe has card with 1,000 USD limit and current cycle spend of 800 USD. Total company limit has 5,000 USD available.",
+      "steps": [
+        "Simulate an authorization request on Jane Doe's card for 250 USD.",
+        "Evaluate authorization engine response."
+      ],
+      "expected_result": "Authorization is declined with reason code indicating employee card limit exceeded, despite company limit having sufficient room."
+    },
+    {
+      "id": "TC-7",
+      "title": "Verify monthly statement generation and delivery to owner",
+      "covers": [
+        "AC-3.1"
+      ],
+      "type": "positive",
+      "preconditions": "Active company credit card account with posted transactions across owner and employee cards during the closed billing cycle.",
+      "steps": [
+        "Trigger the scheduled end-of-cycle billing batch job.",
+        "Inspect generated statement document and delivery logs.",
+        "Log into mobile app as the business owner."
+      ],
+      "expected_result": "A consolidated statement detailing all transactions and full balance due is delivered to owner and downloadable in app."
+    },
+    {
+      "id": "TC-8",
+      "title": "Verify automatic payment collection of full statement balance at month-end",
+      "covers": [
+        "AC-4.1"
+      ],
+      "type": "positive",
+      "preconditions": "Statement issued with 4,500 USD balance due; linked settlement account has sufficient funds.",
+      "steps": [
+        "Trigger the month-end automated settlement batch execution.",
+        "Check account ledger and credit card facility balance."
+      ],
+      "expected_result": "Full balance of 4,500 USD is debited from settlement account, card balance drops to zero, and total available credit is fully restored."
+    },
+    {
+      "id": "TC-9",
+      "title": "Verify failed month-end settlement due to insufficient funds",
+      "covers": [
+        "AC-4.2"
+      ],
+      "type": "negative",
+      "preconditions": "Statement issued with 4,500 USD balance due; linked settlement account has 200 USD balance.",
+      "steps": [
+        "Trigger the month-end automated settlement batch execution.",
+        "Observe transaction outcome, account status, and outbound notifications."
+      ],
+      "expected_result": "Settlement fails, account status is marked as past due, delinquency notification is dispatched to the owner, and retry flow per Q-5 initiates."
+    }
+  ]
+}
