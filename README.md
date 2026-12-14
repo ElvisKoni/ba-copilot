@@ -1,5 +1,7 @@
 # Lending BA Assistant
 
+**[Live demo](https://lending-ba-assistant.streamlit.app/)**: browse the six example requirements and how each run scored, no key needed.
+
 Turns a vague business requirement for a banking lending product into documentation a delivery team can use: open questions for stakeholders, business rules, risks, user stories with Given/When/Then acceptance criteria, and UAT test cases, all traceable to each other and exportable to Jira.
 
 The part that matters most is the **evaluation**: every change to the prompt is scored against a set of fictional requirements with the points a good Business Analyst would be expected to catch.
@@ -113,5 +115,5 @@ On the three limit checks counted by hand, the judge matched the manual count ev
 - [ ] Re-score v1 and v2 with the judge
 - [ ] 10+ eval cases
 - [x] Simple web UI (Streamlit)
-- [ ] Public demo link
+- [x] Public demo link
 - [ ] MCP server exposing fictional loan-application data
