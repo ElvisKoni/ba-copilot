@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The open questions section does not ask about minimum or maximum age requirements."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks for specific criteria including how many consecutive months of salary deposits are required."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the minimum loan amount as well as the minimum and maximum allowable terms."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 explicitly asks for the definition and metrics that constitute a bad credit history."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-2",
+      "reason": "R-2 highlights the risk of under-defined underwriting criteria and lack of Debt-Service-to-Income (DSTI) verification."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks how customer legal consent is obtained for a credit bureau inquiry."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks how the digital loan agreement is executed using methods like OTP, biometrics, or digital signature."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks for the same-day cut-off time and what occurs if approval happens after cut-off or on non-working days."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests entering an amount of 1,000,001 ALL to validate exceeding the maximum limit."
+    },
+    {
+      "id": "E10",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no UAT case testing an applicant who does not have a salary deposited at Demo Bank."
+    },
+    {
+      "id": "E11",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests automated application rejection for a customer with a bad credit history."
+    }
+  ]
+}

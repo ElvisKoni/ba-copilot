@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks what employment or income documentation is required for restructuring eligibility."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks whether interest continues to accrue during the payment holiday and if interest capitalization occurs upon approval."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the maximum allowable duration or limit for the loan term extension option."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks about minimum days past due, maximum DPD, and existing delinquency status eligibility criteria."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks how credit bureau reporting agencies are notified regarding forbearance and delinquency flags."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks what happens to fee suppression if the collections team fails to reply within the 5 working days SLA."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-8",
+      "reason": "TC-8 verifies that no late payment fees are charged to the loan account while the request status is under review."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests selecting/entering 4 months for a payment holiday to validate the 3-month boundary limit."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no dedicated UAT case specifically testing the execution and end-to-end outcome of a rejected restructuring request."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-8",
+      "reason": "Q-8 explicitly asks about age requirements, including minimum age."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks about minimum consecutive months of salary deposits required for verification."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the minimum loan amount and allowable repayment term ranges."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks what exact thresholds or parameters define a bad credit history."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-1",
+      "reason": "R-1 raises debt-service-to-income (DSTI) limits and credit risk."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks how and when consent for credit bureau inquiries is captured."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks about the legal digital loan agreement execution mechanism required prior to disbursement."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks about the cut-off time for same-day disbursement and fallbacks for after-hours applications."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests entering an amount of 1,000,001 ALL exceeding the 1,000,000 ALL limit."
+    },
+    {
+      "id": "E10",
+      "passed": true,
+      "evidence_id": "TC-1",
+      "reason": "TC-1 tests application initiation for a non-salary customer and verifies it is blocked."
+    },
+    {
+      "id": "E11",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests automatic decline for an applicant flagged with adverse credit history."
+    }
+  ]
+}

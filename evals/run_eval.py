@@ -5,6 +5,7 @@
     python -m evals.run_eval --fresh         # regenerates every output
     python -m evals.run_eval --only 02       # runs only cases whose id starts with 02
     python -m evals.run_eval --set holdout   # runs the held-out cases in evals/holdout/
+    python -m evals.run_eval --judge         # content scored by a model instead of keywords
 
 Two case sets: "tuning" (evals/cases/) was used while writing the prompts, "holdout"
 (evals/holdout/) was not, so it shows whether a prompt change generalises.
@@ -43,11 +44,12 @@ def main() -> None:
     parser.add_argument("--fresh", action="store_true", help="ignore saved outputs and call the model again")
     parser.add_argument("--set", choices=list(CASE_SETS), default="tuning", help="which case set to run")
     parser.add_argument("--only", default="", help="run only cases whose id starts with this text")
+    parser.add_argument("--judge", action="store_true", help="score content with a model instead of keywords")
     parser.add_argument("--verbose", action="store_true", help="print every check of every run")
     parser.add_argument("--note", default="", help="short note for the results table, e.g. what you changed")
     args = parser.parse_args()
 
-    from ba_copilot.generator import QuotaExhausted, analyse, current_model, current_prompt_version
+    from ba_copilot.generator import ProviderBusy, QuotaExhausted, analyse, current_model, current_prompt_version
 
     model, prompt_version = current_model(), current_prompt_version()
     run_dir = OUTPUTS / f"{model}_{prompt_version}"
@@ -61,7 +63,13 @@ def main() -> None:
     struct_hits: dict[str, dict[str, list[bool]]] = defaultdict(lambda: defaultdict(list))
     run_content_pct: dict[int, tuple[int, int]] = {}
     failed: list[str] = []
-    quota_message = ""  # once the quota is used up, stop calling the API
+    agree = compared = 0  # keyword checks vs judge, to measure how far keywords can be trusted
+    if args.judge:
+        from ba_copilot.judge import judge_model, load_or_judge, validate
+
+        jmodel = judge_model()
+        print(f"content judged by {jmodel}")
+    quota_message = ""  # once the quota is used up or the server stays busy, stop calling the API
 
     for run in range(1, args.runs + 1):
         passed = total = 0
@@ -79,7 +87,7 @@ def main() -> None:
                 print(f"running {label} with {model} ...")
                 try:
                     analysis = analyse(case["requirement"])
-                except QuotaExhausted as e:
+                except (QuotaExhausted, ProviderBusy) as e:
                     quota_message = str(e)
                     print(f"  STOPPED: {quota_message}")
                     failed.append(label)
@@ -92,6 +100,29 @@ def main() -> None:
                 time.sleep(5)  # stay under free-tier per-minute limits
 
             content = content_checks(analysis, case["expectations"])
+            if args.judge:
+                cache = run_dir / "judged" / f"{out_file.stem}.{jmodel}.json"
+                if not cache.exists():
+                    if quota_message:
+                        failed.append(label)
+                        continue
+                    print(f"judging {label} ...")
+                try:
+                    raw = load_or_judge(analysis, case["expectations"], cache, model=jmodel)
+                except (QuotaExhausted, ProviderBusy) as e:
+                    quota_message = str(e)
+                    print(f"  STOPPED: {quota_message}")
+                    failed.append(label)
+                    continue
+                except Exception as e:
+                    print(f"  JUDGE FAILED: {str(e)[:200]}")
+                    failed.append(label)
+                    continue
+                judged = validate(analysis, case["expectations"], raw)
+                for (_, kw_ok, _), (_, j_ok, _) in zip(content, judged):
+                    agree += kw_ok == j_ok
+                    compared += 1
+                content = judged
             struct = structural_checks(analysis)
             for name, ok, _ in content:
                 content_hits[case["id"]][name].append(ok)
@@ -130,6 +161,8 @@ def main() -> None:
     spread = f" (runs: {min(per_run)}-{max(per_run)}%)" if len(per_run) > 1 else ""
 
     print(f"\nContent: {content_pct}%{spread}   Structure: {struct_pct}%   Runs: {len(per_run)}")
+    if compared:
+        print(f"Keyword checks agreed with the judge on {agree}/{compared} checks ({round(100 * agree / compared)}%)")
 
     if failed or args.only:
         if failed:
@@ -148,7 +181,7 @@ def main() -> None:
         )
     with RESULTS.open("a", encoding="utf-8") as f:
         f.write(f"| {date.today()} | {prompt_version} | {model} | {len(per_run)} | {content_cell} "
-                f"| {struct_pct}% | [{args.set}] {args.note} |\n")
+                f"| {struct_pct}% | [{args.set}]{' [judge]' if args.judge else ''} {args.note} |\n")
 
 
 if __name__ == "__main__":

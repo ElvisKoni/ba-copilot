@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks for the specific eligibility requirements for the business entity and owner, including trading history and turnover."
+    },
+    {
+      "id": "E2",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the open questions or risks ask who is authorized to apply and sign on behalf of the company."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Q-2 asks about limit boundaries and aggregation rules, but does not ask how the overall company limit is calculated or determined."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 specifically asks about KYC and identity verification protocols required for employee cardholders."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks what happens if settlement fails due to non-sufficient funds at month-end and requests default handling logic."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 explicitly covers fraud risks including account takeover and unauthorized synthetic employee card additions."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks about controls and freeze/cancellation functionality for employee cards when an employee leaves."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-5",
+      "reason": "TC-5 tests attempting to order an employee card with a limit exceeding the company credit limit."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 tests a transaction attempt that exceeds an individual employee card spending limit and verifies it is declined."
+    }
+  ]
+}

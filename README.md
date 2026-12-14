@@ -1,4 +1,4 @@
-# BA Copilot for Lending Products
+# Lending BA Assistant
 
 Turns a vague business requirement for a banking lending product into documentation a delivery team can use: open questions for stakeholders, business rules, risks, user stories with Given/When/Then acceptance criteria, and UAT test cases, all traceable to each other and exportable to Jira.
 
@@ -78,7 +78,19 @@ The v2 checklist asks the model to define every number it sees and test at, abov
 
 Switch providers with `LLM_PROVIDER=gemini` or `LLM_PROVIDER=claude` in `.env` to compare models on the same cases.
 
-**Known limitations:** content checks use keyword matching, which can pass or fail on wording alone, so a model-graded check is planned. There are 6 cases so far.
+### Model-graded checks
+
+Keyword checks turned out to be unreliable in both directions. Reading the saved outputs by hand showed tests the keywords missed ("Exceeding Full Settlement Balance" is not "exceeds the outstanding") and passes they gave wrongly ("rejects values greater than 3" counted as a test for a rejected request).
+
+`--judge` scores content with a second model instead. For each expectation the judge must cite the ID of the item that satisfies it, such as `TC-7`. The code accepts a pass only if that ID exists and sits in one of the sections the expectation allows, so the judge cannot pass something it did not point to. Verdicts are cached, so re-scoring costs no API calls.
+
+```bash
+python -m evals.run_eval --runs 3 --judge --note "v2"   # JUDGE_MODEL in .env, a different model from the generator
+```
+
+On the three limit checks counted by hand, the judge matched the manual count every time, while the keyword checks under-counted all three. Overall, keyword checks agreed with the judge on only 69-74% of checks.
+
+**Known limitations:** there are 6 cases so far, written by one person, and the judge is itself a model, so its verdicts are spot-checked by hand rather than trusted blindly.
 
 ## Roadmap
 
@@ -88,7 +100,8 @@ Switch providers with `LLM_PROVIDER=gemini` or `LLM_PROVIDER=claude` in `.env` t
 - [x] Run baseline, iterate the prompt to v2 and record results over 3 runs
 - [x] Held-out eval cases the prompt was not tuned on
 - [ ] Prompt v3: tests above every limit
-- [ ] Model-graded content checks
+- [x] Model-graded content checks with verifiable evidence
+- [ ] Re-score v1 and v2 with the judge
 - [ ] 10+ eval cases
 - [ ] Simple web UI
 - [ ] MCP server exposing fictional loan-application data

@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The analysis asks how salary is verified but does not explicitly ask which salary figure (net, gross, or average) is used as the calculation basis."
+    },
+    {
+      "id": "E2",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The open questions mention cooling-off periods after a decline but do not ask how often a customer can request an increase overall."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Arrears history is only mentioned as an example of underwriting checks rather than asking how overdrawn or in-arrears status affects eligibility."
+    },
+    {
+      "id": "E4",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The questions do not specifically ask how to handle customers whose salary is not paid into Demo Bank."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "BR-2",
+      "reason": "BR-2 explicitly states the rule that the new overdraft limit must not exceed 3 times the customer's monthly salary."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 raises the need for customer acceptance of regulatory disclosures and explicit consent for credit agreement modifications."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests the boundary condition where the requested limit is exactly 3 times the verified monthly salary."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests the boundary condition where the requested limit is 1 EUR over 3 times the monthly salary."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 verifies that the customer's existing limit remains intact at 1,000 EUR after a request is declined."
+    }
+  ]
+}

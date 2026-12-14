@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 explicitly asks how the early repayment fee is calculated and whether statutory fee caps apply."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks for the minimum and maximum allowed amounts for partial early repayments."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Accrued interest is not mentioned in any of the allowed sections (open_questions or business_rules)."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 explicitly asks what validation and messaging occur when the account has insufficient funds."
+    },
+    {
+      "id": "E5",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Neither open_questions nor risks mention overdue or delinquent loans."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "AC-2.1",
+      "reason": "AC-2.1 requires presenting preview calculations of the updated schedule breakdown to the customer."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 provides a test case for partial repayment with the lowered monthly instalment option."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 provides a test case for partial repayment with the shortened loan term option."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-1",
+      "reason": "TC-1 tests full repayment resulting in a zero loan balance and closed/settled loan status."
+    },
+    {
+      "id": "E10",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no UAT case testing a repayment amount that exceeds the outstanding loan balance."
+    }
+  ]
+}

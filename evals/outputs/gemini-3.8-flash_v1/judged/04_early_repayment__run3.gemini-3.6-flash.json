@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks for the formula and statutory cap for calculating the early repayment fee."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks whether there are minimum or maximum thresholds for a partial early repayment amount."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the allowed sections ask whether accrued interest up to the payment date is included in the repayment."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks what happens if the customer's account has insufficient funds."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks if loans in arrears or default are eligible for self-service early repayment."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 raises whether schedule changes trigger a mandatory revised disclosure document or addendum."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 tests partial repayment configured with the lower monthly instalment option."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-5",
+      "reason": "TC-5 tests selecting and confirming the shorten loan term option during partial repayment."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-8",
+      "reason": "TC-8 verifies full early repayment, setting loan balance to zero and updating status to closed/settled."
+    },
+    {
+      "id": "E10",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests entering a partial repayment amount that equals or exceeds the total outstanding balance."
+    }
+  ]
+}

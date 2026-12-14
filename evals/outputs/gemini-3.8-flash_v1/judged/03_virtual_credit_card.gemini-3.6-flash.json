@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks for the upper and lower bounds of credit limits and how capacity is calculated."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks what specific eligibility criteria apply to existing customers."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks which address will be used to dispatch the physical card."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks what the annual fee amount will be starting in year two."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 addresses the fraud risk of account takeover attackers generating virtual cards to liquidate funds."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks how sensitive virtual card details like PAN and CVV should be securely rendered in the app."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "R-1",
+      "reason": "R-1 details the legal and regulatory risk of failing to capture consent before performing credit bureau inquiries."
+    },
+    {
+      "id": "E8",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no UAT case testing a scenario where an applicant fails eligibility criteria."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests using the virtual card details to complete an online purchase transaction."
+    }
+  ]
+}

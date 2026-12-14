@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks for specific business eligibility criteria including trading history, turnover, legal entity types, and owner requirements."
+    },
+    {
+      "id": "E2",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the open questions or risks ask who is legally authorized to apply and sign on behalf of the company."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the open questions ask how the company's overall credit limit is calculated or determined during underwriting."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 directly asks about KYC and identity verification requirements for supplementary employee cardholders."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks about the failure recovery protocol and consequences when full balance settlement fails."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 highlights the risk of unauthorized card issuance and redirection of funds to fraudulent employee accounts."
+    },
+    {
+      "id": "E7",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Neither open questions nor user stories address how employee cards are blocked, suspended, or cancelled."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-5",
+      "reason": "TC-5 tests setting an employee card spending limit above the approved total company limit."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 tests a transaction attempt that exceeds an employee card's individual spending limit."
+    }
+  ]
+}

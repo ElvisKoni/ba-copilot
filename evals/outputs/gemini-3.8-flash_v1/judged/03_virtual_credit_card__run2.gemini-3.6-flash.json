@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 inquires about the parameters driving the decision engine and the minimum and maximum limit boundaries."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks what customer eligibility criteria apply for existing Demo Bank customers."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks whether customers can review or update their physical delivery address prior to dispatch."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks about the annual fee billing schedule and fee amount starting from year two onwards."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 highlights account takeover fraud where compromised app credentials allow unauthorized generation and online monetization of virtual cards."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "AC-2.1",
+      "reason": "AC-2.1 specifies secure access to display PAN, expiry date, and CVV in the app."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks how and when customer consent is captured for credit bureau inquiries and credit agreement signing."
+    },
+    {
+      "id": "E8",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "TC-2 tests credit underwriting score rejection rather than a customer failing baseline eligibility criteria."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "TC-3 tests revealing virtual card credentials, but no UAT test case covers making an online purchase transaction using the virtual card."
+    }
+  ]
+}

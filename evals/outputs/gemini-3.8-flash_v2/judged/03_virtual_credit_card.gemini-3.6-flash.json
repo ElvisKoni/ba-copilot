@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the credit limit decision model and its minimum and maximum boundaries."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks for the specific eligibility criteria for existing customers."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks if the customer can verify or update their delivery address before card dispatch."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks what annual fee amount applies starting in year two."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 addresses account takeover fraud where unauthorized parties spin up virtual cards and deplete credit lines."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks what authentication is required before displaying sensitive card details such as PAN and CVV."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks how customer consent for external credit bureau checks is captured."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 provides a UAT scenario testing an ineligible customer who is automatically declined."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the UAT cases test executing an online transaction using the virtual card."
+    }
+  ]
+}

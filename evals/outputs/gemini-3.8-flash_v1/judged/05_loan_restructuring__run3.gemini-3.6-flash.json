@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks what proof or documentation of financial hardship the customer must submit in the application."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 explicitly asks whether interest continues to accrue and capitalise or if accrual is paused during a payment holiday."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 explicitly asks for the maximum allowed extension period for the loan term."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly inquires about eligibility criteria such as maximum days past due and repeat restructurings."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-1",
+      "reason": "R-1 highlights the risk of failing to accurately classify and report forborne accounts to credit bureaus."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks when late fees resume if the review period exceeds 5 working days."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 verifies that no late fee transaction is assessed or billed when an instalment becomes overdue while under review."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests selecting a 4-month payment holiday and verifies that the system blocks selections exceeding 3 months."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the UAT cases test the specific workflow or outcome of a rejected restructuring request."
+    }
+  ]
+}

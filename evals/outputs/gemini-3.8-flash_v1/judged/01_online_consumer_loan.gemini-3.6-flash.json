@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The open questions do not ask about applicant minimum or maximum age."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks about minimum consecutive monthly salary payments required for eligibility."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the minimum loan amount as well as the minimum and maximum allowable loan terms."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 directly asks what constitutes a bad credit history."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 explicitly raises debt-to-income (DTI) ratio checks."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks how and when customer consent is obtained for querying the credit bureau."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks what digital contract signing mechanism will be used to execute the credit agreement."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks for the exact cut-off time for same-day disbursement and fallback handling."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests entering an amount of 1,000,001 ALL, which exceeds the limit."
+    },
+    {
+      "id": "E10",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests rejection when a customer does not have qualifying salary deposits."
+    },
+    {
+      "id": "E11",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 tests automated rejection for an applicant with a bad credit history."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks about early repayment fee calculation rules and statutory maximum caps."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 explicitly asks for the minimum and maximum monetary limits allowed for a partial repayment."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Neither open questions nor business rules ask whether accrued interest up to the payment date is included."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks about the required error handling when the current account has insufficient funds to cover the repayment."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-8",
+      "reason": "Q-8 asks whether loans in arrears, past due status, or under forbearance are permitted to execute early repayments."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "AC-3.1",
+      "reason": "AC-3.1 specifies prompting the customer to select schedule adjustments before finalizing the updated amortization schedule."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-7",
+      "reason": "TC-7 validates selecting the lower monthly instalment option following a partial repayment."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-8",
+      "reason": "TC-8 validates selecting the option to shorten the loan term after partial repayment."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-4",
+      "reason": "TC-4 verifies a successful full loan repayment resulting in a 0 USD balance and closed loan state."
+    },
+    {
+      "id": "E10",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no UAT test case covering a scenario where a payment amount exceeds the outstanding loan balance."
+    }
+  ]
+}

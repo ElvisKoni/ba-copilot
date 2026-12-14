@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks how monthly salary is verified and calculated, including whether historical payroll deposits over 3-6 months are used."
+    },
+    {
+      "id": "E2",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The open questions do not ask about the frequency or limits on how often a customer can request an increase."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks about eligibility exclusions including accounts in arrears."
+    },
+    {
+      "id": "E4",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the open questions specifically address customers whose salary is not paid into Demo Bank."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "BR-2",
+      "reason": "BR-2 explicitly defines the 3x monthly salary maximum limit rule as a business rule."
+    },
+    {
+      "id": "E6",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "No item raises contract amendments or requiring customer acceptance of updated terms and conditions."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests requesting an amount exactly at the upper limit of 3x monthly salary."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests requesting an amount that exceeds the 3x monthly salary limit."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 verifies that when a request is unapproved, the customer's existing overdraft limit remains unchanged."
+    }
+  ]
+}

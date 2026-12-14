@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-2",
+      "reason": "Q-2 asks for the minimum and maximum limit boundaries and the algorithm governing them."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks for the specific eligibility criteria required for existing customers."
+    },
+    {
+      "id": "E3",
+      "passed": true,
+      "evidence_id": "Q-6",
+      "reason": "Q-6 asks if the customer can confirm or update their delivery address before dispatch."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks what fee amount applies starting in year two."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 highlights the fraud risk of account takeover attackers issuing virtual cards and liquidating funds."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-5",
+      "reason": "Q-5 asks what security controls are required before displaying sensitive card data in the app."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks how customer consent is captured for credit bureau checks."
+    },
+    {
+      "id": "E8",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "No UAT case tests a customer who fails basic eligibility criteria."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "No UAT case tests making an online transaction using the virtual card."
+    }
+  ]
+}

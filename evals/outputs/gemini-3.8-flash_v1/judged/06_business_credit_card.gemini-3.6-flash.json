@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 explicitly asks for business eligibility criteria such as legal entity type, operational history, and revenue."
+    },
+    {
+      "id": "E2",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Neither open questions nor risks ask who is authorized to apply or sign on behalf of the company."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "The open questions do not ask how the total company credit limit is determined or calculated."
+    },
+    {
+      "id": "E4",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks what KYC or identity verification documents are mandatory for employee cardholders."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "Q-4",
+      "reason": "Q-4 asks what occurs upon insufficient funds when collecting the monthly full balance repayment."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "R-3",
+      "reason": "R-3 explicitly highlights internal fraud and unauthorized commercial spending by employee cardholders."
+    },
+    {
+      "id": "E7",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "Neither the open questions nor the user stories mention how employee cards can be blocked or cancelled."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests attempting to create an employee card with a spending limit exceeding the total company credit limit."
+    },
+    {
+      "id": "E9",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "There is no UAT case testing a transaction attempt that exceeds an employee card limit."
+    }
+  ]
+}

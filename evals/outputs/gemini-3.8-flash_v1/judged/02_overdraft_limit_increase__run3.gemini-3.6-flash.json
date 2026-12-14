@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "id": "E1",
+      "passed": true,
+      "evidence_id": "Q-1",
+      "reason": "Q-1 asks how the monthly salary is determined and verified for the calculation."
+    },
+    {
+      "id": "E2",
+      "passed": true,
+      "evidence_id": "Q-7",
+      "reason": "Q-7 asks if a cooldown period is enforced before a customer can apply again after a rejection."
+    },
+    {
+      "id": "E3",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the allowed sections specifically ask about handling customers whose overdraft is currently overdrawn or in arrears."
+    },
+    {
+      "id": "E4",
+      "passed": false,
+      "evidence_id": "",
+      "reason": "None of the open questions specifically ask about customers whose salary is not paid into Demo Bank."
+    },
+    {
+      "id": "E5",
+      "passed": true,
+      "evidence_id": "BR-2",
+      "reason": "BR-2 defines the maximum overdraft limit cap of 3 times the monthly salary as a business rule."
+    },
+    {
+      "id": "E6",
+      "passed": true,
+      "evidence_id": "Q-3",
+      "reason": "Q-3 asks whether electronic signing of an updated credit agreement is required prior to activation."
+    },
+    {
+      "id": "E7",
+      "passed": true,
+      "evidence_id": "TC-2",
+      "reason": "TC-2 tests entering a requested limit equal to exactly 3x monthly salary."
+    },
+    {
+      "id": "E8",
+      "passed": true,
+      "evidence_id": "TC-3",
+      "reason": "TC-3 tests entering a requested limit that exceeds 3x monthly salary."
+    },
+    {
+      "id": "E9",
+      "passed": true,
+      "evidence_id": "TC-6",
+      "reason": "TC-6 verifies that the current overdraft limit remains unchanged when a limit increase request is rejected."
+    }
+  ]
+}
