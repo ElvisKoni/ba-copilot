@@ -45,12 +45,12 @@ def _user_message(requirement: str) -> str:
     return f"<requirement>\n{requirement}\n</requirement>"
 
 
-def _call_gemini(system: str, user: str, schema: dict, tool_name: str, model: str) -> str:
+def _call_gemini(system: str, user: str, schema: dict, tool_name: str, model: str, api_key: str | None = None) -> str:
     from google import genai
     from google.genai import types
 
     # reads GEMINI_API_KEY; give up on a call after 3 minutes instead of waiting forever
-    client = genai.Client(http_options=types.HttpOptions(timeout=180_000))
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=180_000))
     response = client.models.generate_content(
         model=model,
         contents=user,
@@ -64,12 +64,12 @@ def _call_gemini(system: str, user: str, schema: dict, tool_name: str, model: st
     return response.text
 
 
-def _call_claude(system: str, user: str, schema: dict, tool_name: str, model: str) -> str:
+def _call_claude(system: str, user: str, schema: dict, tool_name: str, model: str, api_key: str | None = None) -> str:
     import json
 
     import anthropic
 
-    client = anthropic.Anthropic(timeout=180)  # reads ANTHROPIC_API_KEY
+    client = anthropic.Anthropic(api_key=api_key, timeout=180)  # api_key=None reads ANTHROPIC_API_KEY
     response = client.messages.create(
         model=model,
         max_tokens=16000,
@@ -101,7 +101,8 @@ def default_retries() -> int:
 
 
 def complete_json(system: str, user: str, output_model: type[BaseModel], schema: dict, *,
-                  tool_name: str, model: str | None = None, retries: int | None = None):
+                  tool_name: str, model: str | None = None, retries: int | None = None,
+                  api_key: str | None = None):
     """Ask the configured provider for JSON matching `schema`, validated as `output_model`."""
     provider = current_provider()
     model = model or current_model()
@@ -112,7 +113,7 @@ def complete_json(system: str, user: str, output_model: type[BaseModel], schema:
     busy = False
     for attempt in range(retries + 1):
         try:
-            return output_model.model_validate_json(call(system, user, schema, tool_name, model))
+            return output_model.model_validate_json(call(system, user, schema, tool_name, model, api_key))
         except ValidationError as e:
             last_error = e  # malformed output: ask again
         except Exception as e:
@@ -143,8 +144,8 @@ def complete_json(system: str, user: str, output_model: type[BaseModel], schema:
 
 
 def analyse(requirement: str, *, model: str | None = None, prompt_version: str | None = None,
-            retries: int | None = None) -> Analysis:
+            retries: int | None = None, api_key: str | None = None) -> Analysis:
     return complete_json(
         load_prompt(prompt_version), _user_message(requirement), Analysis, tool_input_schema(),
-        tool_name=TOOL_NAME, model=model, retries=retries,
+        tool_name=TOOL_NAME, model=model, retries=retries, api_key=api_key,
     )

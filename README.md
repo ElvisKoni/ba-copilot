@@ -10,6 +10,15 @@ The part that matters most is the **evaluation**: every change to the prompt is 
 
 As a Product Owner for consumer loans, overdrafts and credit cards, most delivery problems I saw started with requirements that left out eligibility rules, limits, consent, rejection paths or what happens outside working hours. This tool asks those questions first, then writes the stories and tests.
 
+## Web demo
+
+```bash
+streamlit run app.py
+```
+
+- **Examples** shows the saved outputs for all six requirements, for each prompt version and run, with how each one scored. It needs no API key.
+- **Try your own** analyses a requirement you type, using a Gemini key you paste. The key is used for that request only and is not stored.
+
 ## How it works
 
 ```
@@ -103,5 +112,6 @@ On the three limit checks counted by hand, the judge matched the manual count ev
 - [x] Model-graded content checks with verifiable evidence
 - [ ] Re-score v1 and v2 with the judge
 - [ ] 10+ eval cases
-- [ ] Simple web UI
+- [x] Simple web UI (Streamlit)
+- [ ] Public demo link
 - [ ] MCP server exposing fictional loan-application data
